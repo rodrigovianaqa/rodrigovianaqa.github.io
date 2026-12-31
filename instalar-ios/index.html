@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar o RAW no iPhone</title>
+<meta name="description" content="Passo a passo para colocar o RAW na tela inicial do iPhone e do iPad. Step by step: put RAW on your iPhone or iPad Home Screen.">
+<meta name="theme-color" content="#1d0a11">
+<link rel="canonical" href="https://rodrigovianaqa.github.io/instalar-ios/">
+<link rel="icon" href="../img/icone.webp" type="image/webp">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="stylesheet" href="../site.css">
+<script>
+  // Before the first paint, so the page never flashes in the other language.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('raw-idioma'); } catch (e) { /* private browsing */ }
+    var asked = new URLSearchParams(location.search).get('lang');
+    var language = asked || saved || navigator.language || 'pt';
+    document.documentElement.lang = /^pt/i.test(language) ? 'pt-BR' : 'en';
+  })();
+</script>
+</head>
+<!--
+  The game's address appears here only. When it changes, change it in this file and in the home page's links.
+-->
+<body data-titulo-pt="Instalar o RAW no iPhone" data-titulo-en="Install RAW on your iPhone">
+
+<header class="topo">
+  <div class="idiomas" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="pt-BR" lang="pt-BR">Português</button>
+    <button type="button" data-idioma="en" lang="en">English</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="guia">
+    <h1><span data-pt>Instale o RAW no iPhone</span><span data-en>Install RAW on your iPhone</span></h1>
+    <p class="intro"><span data-pt>Em menos de um minuto o jogo fica na tela inicial, abre em tela cheia e funciona até sem internet. Vale também para o iPad.</span><span data-en>In under a minute the game sits on your Home Screen, opens full screen and works even offline. It works on iPad too.</span></p>
+    <p class="aviso so-android"><span data-pt>Este guia é para iPhone. No Android, <a href="https://play.google.com/store/apps/details?id=com.rviana.rawgame">baixe o app na Play Store</a>.</span><span data-en>This guide is for iPhone. On Android, <a href="https://play.google.com/store/apps/details?id=com.rviana.rawgame">get the app on the Play Store</a>.</span></p>
+    <p class="aviso so-computador"><span data-pt>Abra esta página no iPhone para seguir os passos. No computador, basta <a href="https://rodrigovianaqa.github.io/raw-teste/">jogar no navegador</a>.</span><span data-en>Open this page on your iPhone to follow the steps. On a computer, just <a href="https://rodrigovianaqa.github.io/raw-teste/">play in the browser</a>.</span></p>
+
+    <ol class="passos">
+      <li>
+        <h2><span data-pt>Abra o jogo no Safari</span><span data-en>Open the game in Safari</span></h2>
+        <p><span data-pt>Está vendo esta página dentro do Instagram, do WhatsApp ou de outro app? Copie o endereço e cole no Safari.</span><span data-en>Reading this inside Instagram, WhatsApp or another app? Copy the address and paste it into Safari.</span></p>
+        <div class="endereco">
+          <code id="endereco">https://rodrigovianaqa.github.io/raw-teste/</code>
+          <button type="button" class="botao" id="copiar"><span data-pt>Copiar endereço</span><span data-en>Copy address</span></button>
+          <a class="botao vazado" href="https://rodrigovianaqa.github.io/raw-teste/"><span data-pt>Abrir o jogo</span><span data-en>Open the game</span></a>
+        </div>
+        <p class="nota" id="copiado" role="status"></p>
+      </li>
+      <li>
+        <h2><span data-pt>Toque em Compartilhar</span><span data-en>Tap Share</span></h2>
+        <p><span data-pt>É o quadrado com uma seta para cima. Com o celular deitado, ele fica no alto, à direita. Não achou? Toque em ••• e procure lá dentro.</span><span data-en>It is the square with an arrow pointing up. With the phone sideways, it is at the top right. Can’t find it? Tap ••• and look in there.</span></p>
+        <figure class="captura"><img src="compartilhar.webp" width="860" height="400" alt="Safari com o RAW aberto e o botão Compartilhar destacado" loading="lazy"><i style="left:59.77%;top:4.25%;width:8.84%;height:19.00%"></i></figure>
+      </li>
+      <li>
+        <h2><span data-pt>Toque em “Adicionar à Tela de Início”</span><span data-en>Tap “Add to Home Screen”</span></h2>
+        <p><span data-pt>Desça a lista até encontrar. Em iPhones no português de Portugal, chama-se “Adicionar ao ecrã principal”.</span><span data-en>Scroll down the list until you see it. The screenshots come from an iPhone in Portuguese; look for the same icon, a plus sign in a square.</span></p>
+        <figure class="captura"><img src="adicionar.webp" width="860" height="400" alt="Lista de Compartilhar com a opção Adicionar ao ecrã principal destacada" loading="lazy"><i class="linha" style="left:5.35%;top:77.00%;width:48.84%;height:19.50%"></i></figure>
+      </li>
+      <li>
+        <h2><span data-pt>Confirme em “Adicionar”</span><span data-en>Confirm with “Add”</span></h2>
+        <p><span data-pt>Deixe ligada a chave que abre o jogo como aplicação web. É ela que tira a barra do Safari.</span><span data-en>Leave the web app switch on. It is what removes the Safari bar.</span></p>
+        <figure class="captura"><img src="confirmar.webp" width="1000" height="520" alt="Tela de confirmação com o botão Adicionar destacado" loading="lazy"><i style="left:74.00%;top:5.96%;width:20.50%;height:18.46%"></i></figure>
+      </li>
+      <li>
+        <h2><span data-pt>Abra pelo ícone do RAW</span><span data-en>Open it from the RAW icon</span></h2>
+        <p><span data-pt>Deite o celular e jogue.</span><span data-en>Turn your phone sideways and play.</span></p>
+        <figure class="captura"><img src="icone.webp" width="860" height="400" alt="Ícone do RAW na tela inicial do iPhone" loading="lazy"></figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="duvidas" aria-labelledby="duvidas-titulo">
+    <h2 id="duvidas-titulo"><span data-pt>Bom saber</span><span data-en>Good to know</span></h2>
+    <dl>
+      <dt><span data-pt>Qual iPhone serve?</span><span data-en>Which iPhones work?</span></dt>
+      <dd><span data-pt>Com iOS 18.2 ou mais novo. As imagens deste guia são do iOS 27; em outras versões, os botões podem mudar um pouco de lugar.</span><span data-en>iOS 18.2 or later. The pictures in this guide are from iOS 27; buttons may sit slightly elsewhere in other versions.</span></dd>
+      <dt><span data-pt>E a partida que comecei no Safari?</span><span data-en>What about the match I started in Safari?</span></dt>
+      <dd><span data-pt>Ela pode não aparecer no jogo instalado. Termine antes de instalar, ou continue pelo Safari.</span><span data-en>It may not show up in the installed game. Finish it before installing, or carry on in Safari.</span></dd>
+      <dt><span data-pt>Preciso atualizar?</span><span data-en>Do I need to update it?</span></dt>
+      <dd><span data-pt>Não. A versão nova chega sozinha, e nunca no meio de uma partida.</span><span data-en>No. New versions arrive on their own, never in the middle of a match.</span></dd>
+      <dt><span data-pt>Como remover?</span><span data-en>How do I remove it?</span></dt>
+      <dd><span data-pt>Segure o ícone e apague, como qualquer app. As partidas salvas vão junto.</span><span data-en>Hold the icon and delete it, like any app. Saved matches go with it.</span></dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <p><a href="../">RAW – Conquer the World</a></p>
+  <nav>
+    <a href="../raw_game_public/privacy-policy.html"><span data-pt>Política de Privacidade</span><span data-en>Privacy Policy</span></a>
+    <a href="../raw_game_public/terms-and-conditions.html"><span data-pt>Termos e Condições</span><span data-en>Terms and Conditions</span></a>
+  </nav>
+</footer>
+
+<script src="../idioma.js"></script>
+<script>
+  byId('copiar').addEventListener('click', async () => {
+    const address = byId('endereco').textContent;
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch (error) {
+      // Browsers inside other apps may refuse: leave it selected, ready to copy by hand.
+      getSelection().selectAllChildren(byId('endereco'));
+      copied = false;
+    }
+    byId('copiado').textContent = copied
+      ? (isPortuguese() ? 'Copiado. Agora abra o Safari e cole no alto da tela.' : 'Copied. Now open Safari and paste it in the address bar.')
+      : (isPortuguese() ? 'Endereço selecionado: toque nele e escolha Copiar.' : 'Address selected: tap it and choose Copy.');
+  });
+  document.addEventListener('idioma', () => { byId('copiado').textContent = ''; });
+</script>
+</body>
+</html>

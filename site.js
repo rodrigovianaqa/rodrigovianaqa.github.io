@@ -1,34 +1,13 @@
 'use strict';
 
-const root = document.documentElement;
-const byId = (id) => document.getElementById(id);
-const isPortuguese = () => root.lang === 'pt-BR';
-
-// ------------------------------------------------------------------ language
-const TITLES = { 'pt-BR': 'RAW – Conquiste o mundo', en: 'RAW – Conquer the World' };
-const VIDEOS = { 'pt-BR': 'Tp6ihrubgrQ', en: 'FDnzbqS_h5c' };
-const languageButtons = document.querySelectorAll('[data-idioma]');
-
-function applyLanguage(language) {
-  root.lang = language;
-  document.title = TITLES[language];
-  languageButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.idioma === language)));
-  if (document.querySelector('.quadro iframe')) playVideo();
-  showStats();
-}
-
-languageButtons.forEach((button) => button.addEventListener('click', () => {
-  if (button.dataset.idioma === root.lang) return;
-  try { localStorage.setItem('raw-idioma', button.dataset.idioma); } catch (error) { /* private browsing */ }
-  applyLanguage(button.dataset.idioma);
-}));
-
 // ------------------------------------------------------------------ video
+const VIDEOS = { 'pt-BR': 'Tp6ihrubgrQ', en: 'FDnzbqS_h5c' };
+
 // YouTube only loads after the click: the page opens faster and visitors aren't tracked for nothing.
 function playVideo() {
   const frame = document.createElement('iframe');
   frame.src = 'https://www.youtube-nocookie.com/embed/' + VIDEOS[root.lang] + '?autoplay=1&rel=0';
-  frame.title = TITLES[root.lang];
+  frame.title = document.title;
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   document.querySelector('.quadro').replaceChildren(frame);
@@ -79,7 +58,10 @@ async function refreshStats() {
   showStats();
 }
 
-applyLanguage(root.lang);
+document.addEventListener('idioma', () => {
+  if (document.querySelector('.quadro iframe')) playVideo();
+  showStats();
+});
 if (STATS_URL) {
   byId('placar').hidden = false;
   refreshStats();

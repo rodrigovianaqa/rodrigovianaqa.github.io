@@ -31,7 +31,7 @@
 <!--
   data-stats-url: address of the server's /stats. Empty = the "online now" block stays hidden.
 -->
-<body data-stats-url="https://rawgame.duckdns.org/stats">
+<body data-stats-url="https://rawgame.duckdns.org/stats" data-titulo-pt="RAW – Conquiste o mundo" data-titulo-en="RAW – Conquer the World">
 
 <header class="topo">
   <div class="idiomas" role="group" aria-label="Idioma / Language">
@@ -124,8 +124,32 @@
       </li>
       <li>
         <h3><span data-pt>No navegador</span><span data-en>In the browser</span></h3>
-        <p><span data-pt>A versão para iPhone e computador está sendo construída. O mapa já pode ser experimentado; ainda não é o jogo completo.</span><span data-en>A version for iPhone and computers is being built. You can already try the map; it is not the full game yet.</span></p>
-        <a href="raw-teste/"><span data-pt>Experimentar a versão web</span><span data-en>Try the web version</span></a>
+        <p><span data-pt>No iPhone e no computador, sem baixar nada. Está em testes: já dá para jogar com bots ou passando o aparelho; o online chega depois.</span><span data-en>On iPhone and computers, nothing to download. It is in testing: play against bots or pass the device around; online comes later.</span></p>
+        <a href="raw-teste/"><span data-pt>Jogar no navegador</span><span data-en>Play in the browser</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="instale" id="instale" aria-labelledby="instale-titulo">
+    <h2 id="instale-titulo"><span data-pt>Instale o RAW</span><span data-en>Install RAW</span></h2>
+    <ul>
+      <li data-para="android">
+        <h3>Android</h3>
+        <p><span data-pt>Celular, tablet ou TV: baixe o app na Play Store.</span><span data-en>Phone, tablet or TV: get the app on the Play Store.</span></p>
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.rviana.rawgame"><span data-pt>Baixar no Google Play</span><span data-en>Get it on Google Play</span></a>
+      </li>
+      <li data-para="iphone">
+        <h3><span data-pt>iPhone e iPad</span><span data-en>iPhone and iPad</span></h3>
+        <p><span data-pt>Jogue agora no navegador, ou coloque o jogo na tela inicial em cinco passos para jogar em tela cheia.</span><span data-en>Play now in the browser, or put the game on your Home Screen in five steps to play full screen.</span></p>
+        <div class="escolhas">
+          <a class="botao" href="raw-teste/"><span data-pt>Jogar no iPhone</span><span data-en>Play on iPhone</span></a>
+          <a class="botao vazado" href="instalar-ios/"><span data-pt>Instalar</span><span data-en>Install</span></a>
+        </div>
+      </li>
+      <li data-para="computador">
+        <h3><span data-pt>Computador</span><span data-en>Computer</span></h3>
+        <p><span data-pt>Abra no navegador e jogue com mouse, teclado ou controle.</span><span data-en>Open it in your browser and play with mouse, keyboard or gamepad.</span></p>
+        <a class="botao" href="raw-teste/"><span data-pt>Jogar no navegador</span><span data-en>Play in the browser</span></a>
       </li>
     </ul>
   </section>
@@ -147,6 +171,7 @@
   </nav>
 </footer>
 
+<script src="idioma.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
