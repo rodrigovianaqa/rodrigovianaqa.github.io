@@ -3,25 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAW - Conquer the World</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#123a5a;color:#f5e9d0;font-family:system-ui,sans-serif}
-main{max-width:32rem;margin:1rem;padding:2rem;background:#4a1420;border:2px solid #d4a937;border-radius:12px;text-align:center;line-height:1.5}
-h1{margin-top:0;color:#f0c75e}
-a{color:#f0c75e}
-li{margin:.6rem 0}
-ul{list-style:none;padding:0}
-</style>
+<title>RAW – Conquiste o mundo</title>
+<meta name="description" content="Jogo de estratégia e conquista de territórios para 3 a 6 jogadores, na TV, no celular e online. A strategy game of territory conquest for 3 to 6 players.">
+<meta name="theme-color" content="#1d0a11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAW – Conquer the World">
+<meta property="og:description" content="Estratégia e conquista de territórios para 3 a 6 jogadores. Territory strategy for 3 to 6 players.">
+<meta property="og:url" content="https://rodrigovianaqa.github.io/">
+<meta property="og:image" content="https://rodrigovianaqa.github.io/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rodrigovianaqa.github.io/">
+<link rel="icon" href="img/icone.webp" type="image/webp">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>
+  // Before the first paint, so the page never flashes in the other language.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('raw-idioma'); } catch (e) { /* private browsing */ }
+    var asked = new URLSearchParams(location.search).get('lang');
+    var language = asked || saved || navigator.language || 'pt';
+    document.documentElement.lang = /^pt/i.test(language) ? 'pt-BR' : 'en';
+  })();
+</script>
 </head>
-<body>
+<!--
+  data-stats-url: address of the server's /stats. Empty = the "online now" block stays hidden.
+-->
+<body data-stats-url="">
+
+<header class="topo">
+  <div class="idiomas" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="pt-BR" lang="pt-BR">Português</button>
+    <button type="button" data-idioma="en" lang="en">English</button>
+  </div>
+</header>
+
 <main>
-<h1>RAW - Conquer the World</h1>
-<p>Jogo de estratégia e conquista de territórios.<br><span lang="en">A strategy game of territory conquest.</span></p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=com.rviana.rawgame">Google Play</a></li>
-<li><a href="https://rodrigovianaqa.github.io/raw_game_public/privacy-policy.html">Política de Privacidade / Privacy Policy</a></li>
-<li><a href="https://rodrigovianaqa.github.io/raw_game_public/terms-and-conditions.html">Termos e Condições / Terms and Conditions</a></li>
-</ul>
+
+  <section class="abertura">
+    <img class="cena" src="img/acampamento.webp" width="1408" height="768" alt="RAW" fetchpriority="high">
+    <div class="chamada">
+      <h1><span data-pt>Conquiste o mundo.<br>Um território de cada vez.</span><span data-en>Conquer the world.<br>One territory at a time.</span></h1>
+      <p><span data-pt>Estratégia de tabuleiro para 3 a 6 jogadores: na mesma TV, no celular ou online.</span><span data-en>Board game strategy for 3 to 6 players: around one TV, on your phone or online.</span></p>
+      <div class="acoes">
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.rviana.rawgame"><span data-pt>Baixar no Google Play</span><span data-en>Get it on Google Play</span></a>
+        <a class="botao vazado" href="#video"><span data-pt>Ver o vídeo</span><span data-en>Watch the video</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="placar" id="placar" hidden aria-labelledby="placar-titulo">
+    <h2 id="placar-titulo"><span data-pt>Online agora</span><span data-en>Online right now</span></h2>
+    <dl>
+      <div>
+        <dt><span data-pt>Partidas online jogadas</span><span data-en>Online matches played</span></dt>
+        <dd id="n-partidas">–</dd>
+        <dd class="nota" id="desde"></dd>
+      </div>
+      <div>
+        <dt><span data-pt>Salas ativas</span><span data-en>Active rooms</span></dt>
+        <dd id="n-ativas">–</dd>
+      </div>
+      <div>
+        <dt><span data-pt>Salas livres</span><span data-en>Free rooms</span></dt>
+        <dd id="n-livres">–</dd>
+      </div>
+    </dl>
+    <div class="fichas" id="fichas" aria-hidden="true"></div>
+    <p class="nota" id="placar-aviso" role="status"></p>
+  </section>
+
+  <section class="video" id="video" aria-labelledby="video-titulo">
+    <h2 id="video-titulo"><span data-pt>Veja o jogo em ação</span><span data-en>See it in action</span></h2>
+    <div class="quadro">
+      <button type="button" id="tocar">
+        <img src="img/video.webp" width="1280" height="698" alt="" loading="lazy">
+        <span class="seta" aria-hidden="true"></span>
+        <span class="legenda"><span data-pt>Assistir à apresentação</span><span data-en>Play the trailer</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="turno" aria-labelledby="turno-titulo">
+    <h2 id="turno-titulo"><span data-pt>Reforce, ataque, avance</span><span data-en>Reinforce, attack, advance</span></h2>
+    <div class="cena-jogo">
+      <img src="img/mapa.webp" width="1200" height="674" alt="" loading="lazy">
+      <div>
+        <h3><span data-pt>42 territórios, 6 continentes</span><span data-en>42 territories, 6 continents</span></h3>
+        <p><span data-pt>Distribua seus exércitos onde a fronteira aperta. Dominar um continente inteiro rende reforços extras a cada turno.</span><span data-en>Place your armies where the border is under pressure. Holding a whole continent earns extra reinforcements every turn.</span></p>
+      </div>
+    </div>
+    <div class="cena-jogo">
+      <img src="img/ataque.webp" width="1200" height="678" alt="" loading="lazy">
+      <div>
+        <h3><span data-pt>Os dados decidem</span><span data-en>The dice decide</span></h3>
+        <p><span data-pt>Escolha com quantos exércitos atacar e role os dados. Em caso de empate, a defesa leva a melhor.</span><span data-en>Choose how many armies to commit and roll. On a tie, the defender wins.</span></p>
+      </div>
+    </div>
+    <div class="cena-jogo">
+      <img src="img/bots.webp" width="1200" height="677" alt="" loading="lazy">
+      <div>
+        <h3><span data-pt>Faltou gente? Chame os bots</span><span data-en>Short on players? Add bots</span></h3>
+        <p><span data-pt>Complete a mesa com adversários controlados pelo jogo. Eles atacam, reforçam e ainda provocam.</span><span data-en>Fill the table with computer opponents. They attack, reinforce and talk trash while they are at it.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="modos" aria-labelledby="modos-titulo">
+    <h2 id="modos-titulo"><span data-pt>Do jeito que vocês jogam</span><span data-en>Play it your way</span></h2>
+    <ul>
+      <li>
+        <h3><span data-pt>Todos na mesma TV</span><span data-en>Everyone on one TV</span></h3>
+        <p><span data-pt>Um controle passa de mão em mão. Cada jogador lê um QR code e recebe o objetivo secreto no próprio celular.</span><span data-en>One remote goes around the room. Each player scans a QR code to get their secret objective on their own phone.</span></p>
+      </li>
+      <li>
+        <h3><span data-pt>Online</span><span data-en>Online</span></h3>
+        <p><span data-pt>Abra uma sala pública ou chame os amigos com um código. Tem chat, e quem cair pode voltar para a partida.</span><span data-en>Open a public room or invite friends with a code. There is chat, and anyone who drops can rejoin the match.</span></p>
+      </li>
+      <li>
+        <h3><span data-pt>No navegador</span><span data-en>In the browser</span></h3>
+        <p><span data-pt>A versão para iPhone e computador está sendo construída. O mapa já pode ser experimentado; ainda não é o jogo completo.</span><span data-en>A version for iPhone and computers is being built. You can already try the map; it is not the full game yet.</span></p>
+        <a href="raw-teste/"><span data-pt>Experimentar a versão web</span><span data-en>Try the web version</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tropa" aria-labelledby="tropa-titulo">
+    <h2 id="tropa-titulo"><span data-pt>Escolha seu comandante</span><span data-en>Choose your commander</span></h2>
+    <img src="img/personagens.webp" width="1376" height="768" alt="" loading="lazy">
+    <a class="botao" href="https://play.google.com/store/apps/details?id=com.rviana.rawgame"><span data-pt>Baixar no Google Play</span><span data-en>Get it on Google Play</span></a>
+    <p class="nota"><span data-pt>Grátis, com anúncios. Para Android TV, celulares e tablets Android.</span><span data-en>Free, with ads. For Android TV, phones and tablets.</span></p>
+  </section>
+
 </main>
+
+<footer>
+  <p>RAW – Conquer the World</p>
+  <nav>
+    <a href="raw_game_public/privacy-policy.html"><span data-pt>Política de Privacidade</span><span data-en>Privacy Policy</span></a>
+    <a href="raw_game_public/terms-and-conditions.html"><span data-pt>Termos e Condições</span><span data-en>Terms and Conditions</span></a>
+  </nav>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>

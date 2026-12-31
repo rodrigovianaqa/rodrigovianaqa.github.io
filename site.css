@@ -1,0 +1,102 @@
+@font-face { font-family: 'Saira Stencil'; src: url(fonts/saira-stencil.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Saira'; src: url(fonts/saira.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+/* Colors of the game itself: dark maroon panels, gold accents, the map's ocean. */
+:root {
+  --noite: #1d0a11;
+  --bordo: #6e1f3a;
+  --bordo-escuro: #3b1120;
+  --ouro: #d4af6a;
+  --pergaminho: #f3e6cd;
+  --mar: #cfe6f5;
+  --largura: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noite); color: var(--pergaminho); font: 400 1.0625rem/1.6 'Saira', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+html[lang='en'] [data-pt], html[lang='pt-BR'] [data-en] { display: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--ouro); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--mar); outline-offset: 3px; }
+h1, h2 { margin: 0; font-family: 'Saira Stencil', 'Saira', sans-serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); color: var(--ouro); }
+h3 { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+p { margin: 0; max-width: 60ch; }
+.nota { font-size: .9375rem; color: #cdb9a5; }
+
+section { padding: clamp(2.5rem, 7vw, 5rem) 1.25rem; }
+section > * { max-width: var(--largura); margin-inline: auto; }
+
+.topo { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: flex-end; padding: .75rem 1.25rem; }
+.idiomas { display: flex; border: 1px solid var(--ouro); border-radius: 8px; overflow: hidden; background: rgb(29 10 17 / .8); }
+.idiomas button { min-height: 40px; padding: 0 .9rem; border: 0; background: none; color: var(--pergaminho); font: 500 .9375rem 'Saira', sans-serif; cursor: pointer; }
+.idiomas button[aria-pressed='true'] { background: var(--ouro); color: var(--noite); }
+.idiomas button:focus-visible { outline-offset: -4px; }
+
+.abertura { padding: 0; }
+.abertura .cena { width: 100%; max-width: none; height: clamp(300px, 68vh, 760px); object-fit: cover; object-position: 50% 12%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.chamada { position: relative; margin-top: clamp(-9rem, -14vh, -4rem); padding: 0 1.25rem; text-align: center; }
+.chamada h1 { text-shadow: 0 2px 18px var(--noite), 0 0 4px var(--noite); }
+.chamada p { margin: 1rem auto 1.6rem; font-size: 1.1875rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+.botao { display: inline-block; padding: .8rem 1.6rem; border: 2px solid var(--ouro); border-radius: 10px; background: var(--ouro); color: var(--noite); font-weight: 700; text-decoration: none; }
+.botao:hover { background: var(--pergaminho); border-color: var(--pergaminho); }
+.botao.vazado { background: rgb(29 10 17 / .6); color: var(--pergaminho); }
+.botao.vazado:hover { background: var(--bordo); border-color: var(--ouro); }
+
+/* The room counter, built like the panels on the game board. */
+.placar { padding: 1.6rem clamp(1.25rem, 4vw, 2.5rem); width: min(var(--largura), 100% - 2.5rem); margin: clamp(2.5rem, 6vw, 4rem) auto 0; border: 2px solid var(--ouro); border-radius: 14px; background: var(--bordo); }
+.placar h2 { font-size: 1.5rem; }
+.placar dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-block: 1rem 1.25rem; }
+.placar dl div { display: flex; flex-direction: column; }
+.placar dt { line-height: 1.3; }
+.placar dd { margin: 0; }
+.placar dd:not(.nota) { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.placar .nota { color: #e5cfc4; }
+.fichas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fichas i { width: 28px; aspect-ratio: 1; border: 2px solid var(--ouro); border-radius: 50%; background: var(--bordo-escuro); }
+.fichas i.ocupada { background: radial-gradient(circle, #5fbf67 0 34%, #2f7d36 36% 58%, #46a24e 60%); }
+#placar-aviso:not(:empty) { margin-top: 1rem; }
+
+.quadro { margin-top: 1.5rem; aspect-ratio: 16 / 9; border: 2px solid var(--ouro); border-radius: 14px; overflow: hidden; background: #000; }
+.quadro iframe { display: block; width: 100%; height: 100%; border: 0; }
+.quadro button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.quadro button:focus-visible { outline-offset: -6px; }
+.quadro button img { width: 100%; height: 100%; object-fit: cover; }
+.seta { position: absolute; inset: 0; margin: auto; width: clamp(64px, 10vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--ouro); box-shadow: 0 6px 30px rgb(0 0 0 / .5); }
+.seta::after { content: ''; position: absolute; inset: 0; margin: auto; width: 34%; aspect-ratio: .9; translate: 10% 0; background: var(--noite); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.quadro button:hover .seta { background: var(--pergaminho); }
+.legenda { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .8rem; border-radius: 6px; background: rgb(29 10 17 / .85); color: var(--pergaminho); font: 500 1rem 'Saira', sans-serif; }
+
+.turno { background: var(--bordo-escuro); }
+.cena-jogo { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(1.25rem, 4vw, 3rem); align-items: center; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.cena-jogo:nth-of-type(even) { grid-template-columns: 1fr 1.7fr; }
+.cena-jogo:nth-of-type(even) img { order: 2; }
+.cena-jogo img { width: 100%; border-radius: 12px; }
+
+.modos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-block: 1.75rem 0; padding: 0; list-style: none; }
+.modos li { padding-top: 1rem; border-top: 3px solid var(--ouro); }
+.modos li a { display: inline-block; margin-top: .6rem; padding-block: .3rem; font-weight: 700; }
+
+.tropa { text-align: center; background: linear-gradient(var(--noite), var(--bordo-escuro)); }
+.tropa img { margin-block: 1.5rem 2rem; width: min(100%, 900px); }
+.tropa .nota { margin-top: 1rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding: 1.75rem 1.25rem; max-width: calc(var(--largura) + 2.5rem); margin-inline: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 760px) {
+  /* Above the picture instead of over it: on a phone it would cover the logo. */
+  .topo { position: static; }
+  .cena-jogo, .cena-jogo:nth-of-type(even), .modos ul { grid-template-columns: 1fr; }
+  .cena-jogo:nth-of-type(even) img { order: 0; }
+  .cena-jogo { gap: 1rem; }
+  .abertura .cena { height: 46vh; }
+  .placar dl { grid-template-columns: 1fr 1fr; }
+  .placar dl div:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
