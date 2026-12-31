@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>
+  if (location.hostname.endsWith('.')) location.replace(location.href.replace(location.hostname, location.hostname.replace(/\.+$/, ''))); // "site.io./" counts as another site
   // Before the first paint, so the page never flashes in the other language.
   (function () {
     var saved = null;
@@ -46,7 +47,7 @@
     <img class="cena" src="img/acampamento.webp" width="1408" height="768" alt="RAW" fetchpriority="high">
     <div class="chamada">
       <h1><span data-pt>Conquiste o mundo.<br>Um território de cada vez.</span><span data-en>Conquer the world.<br>One territory at a time.</span></h1>
-      <p><span data-pt>Estratégia de tabuleiro para 3 a 6 jogadores: na mesma TV, no celular ou online.</span><span data-en>Board game strategy for 3 to 6 players: around one TV, on your phone or online.</span></p>
+      <p><span data-pt>Estratégia de tabuleiro para 3 a 6 jogadores: na mesma TV, no celular ou online, agora também no navegador.</span><span data-en>Board game strategy for 3 to 6 players: around one TV, on your phone or online, now in the browser too.</span></p>
       <div class="acoes">
         <a class="botao" href="https://play.google.com/store/apps/details?id=com.rviana.rawgame"><span data-pt>Baixar no Google Play</span><span data-en>Get it on Google Play</span></a>
         <a class="botao vazado" href="#video"><span data-pt>Ver o vídeo</span><span data-en>Watch the video</span></a>
@@ -120,11 +121,11 @@
       </li>
       <li>
         <h3><span data-pt>Online</span><span data-en>Online</span></h3>
-        <p><span data-pt>Abra uma sala pública ou chame os amigos com um código. Tem chat, e quem cair pode voltar para a partida.</span><span data-en>Open a public room or invite friends with a code. There is chat, and anyone who drops can rejoin the match.</span></p>
+        <p><span data-pt>Abra uma sala pública ou chame os amigos com um código. Quem está no app e quem está no navegador jogam juntos. Tem chat, e quem cair pode voltar para a partida.</span><span data-en>Open a public room or invite friends with a code. App and browser players share the same rooms. There is chat, and anyone who drops can rejoin the match.</span></p>
       </li>
       <li>
         <h3><span data-pt>No navegador</span><span data-en>In the browser</span></h3>
-        <p><span data-pt>No iPhone e no computador, sem baixar nada. Está em testes: já dá para jogar com bots ou passando o aparelho; o online chega depois.</span><span data-en>On iPhone and computers, nothing to download. It is in testing: play against bots or pass the device around; online comes later.</span></p>
+        <p><span data-pt>No iPhone e no computador, sem baixar nada: online, com bots ou passando o aparelho. Ainda está em testes.</span><span data-en>On iPhone and computers, nothing to download: play online, against bots or pass the device around. Still in testing.</span></p>
         <a href="raw-teste/"><span data-pt>Jogar no navegador</span><span data-en>Play in the browser</span></a>
       </li>
     </ul>
@@ -140,7 +141,7 @@
       </li>
       <li data-para="iphone">
         <h3><span data-pt>iPhone e iPad</span><span data-en>iPhone and iPad</span></h3>
-        <p><span data-pt>Jogue agora no navegador, ou coloque o jogo na tela inicial em cinco passos para jogar em tela cheia.</span><span data-en>Play now in the browser, or put the game on your Home Screen in five steps to play full screen.</span></p>
+        <p><span data-pt>Jogue agora no navegador, sozinho ou online, ou coloque o jogo na tela inicial em cinco passos para jogar em tela cheia.</span><span data-en>Play now in the browser, solo or online, or put the game on your Home Screen in five steps to play full screen.</span></p>
         <div class="escolhas">
           <a class="botao" href="raw-teste/"><span data-pt>Jogar no iPhone</span><span data-en>Play on iPhone</span></a>
           <a class="botao vazado" href="instalar-ios/"><span data-pt>Instalar</span><span data-en>Install</span></a>
@@ -148,7 +149,7 @@
       </li>
       <li data-para="computador">
         <h3><span data-pt>Computador</span><span data-en>Computer</span></h3>
-        <p><span data-pt>Abra no navegador e jogue com mouse, teclado ou controle.</span><span data-en>Open it in your browser and play with mouse, keyboard or gamepad.</span></p>
+        <p><span data-pt>Abra no navegador e jogue, sozinho ou online, com mouse, teclado ou controle.</span><span data-en>Open it in your browser and play, solo or online, with mouse, keyboard or gamepad.</span></p>
         <a class="botao" href="raw-teste/"><span data-pt>Jogar no navegador</span><span data-en>Play in the browser</span></a>
       </li>
     </ul>

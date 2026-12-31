@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="../img/icone-180.png">
 <link rel="stylesheet" href="../site.css">
 <script>
+  if (location.hostname.endsWith('.')) location.replace(location.href.replace(location.hostname, location.hostname.replace(/\.+$/, ''))); // "site.io./" counts as another site
   // Before the first paint, so the page never flashes in the other language.
   (function () {
     var saved = null;
